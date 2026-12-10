@@ -1128,7 +1128,7 @@
   function renderRules() {
     var d = B.district(STATE.districtId);
     var ko = STATE.lang === "ko";
-    $("#rules-title").textContent = L(d.ko) + " — " + t("tab.rules");
+    $("#rules-title").textContent = L({ ko: d.ko, en: d.en }) + " — " + t("tab.rules");
     $("#rules-sub").textContent = L(d.ordinance) + " · " + t("res.effective") + " " + d.effective;
 
     var html = '<div class="card rule-block"><dl class="kv">';
