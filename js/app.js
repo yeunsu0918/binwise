@@ -208,6 +208,7 @@
     districtId: "gwangjin",
     condition: "used",
     size: "medium",
+    sizeTouched: false,
     itemId: null,
     lastText: "",
     verdict: null,
@@ -441,6 +442,7 @@
       var size = e.target.closest("[data-size]");
       if (size) {
         STATE.size = size.getAttribute("data-size");
+        STATE.sizeTouched = true;
         runCheck();
         return;
       }
@@ -509,6 +511,14 @@
     if (STATE.tab === "method") renderMethod();
   }
 
+  function inferSize(text) {
+    var t = String(text || "").toLowerCase();
+    if (/(대형|큰|large|big|\b3\s*-?\s*(인용|seater|seat))/i.test(t)) return "large";
+    if (/(소형|작은|small|\b1\s*-?\s*(인용|seater|seat))/i.test(t)) return "small";
+    if (/(중형|medium|\b2\s*-?\s*(인용|seater|seat))/i.test(t)) return "medium";
+    return null;
+  }
+
   function itemLabel(id) {
     var it = B.item(id);
     if (!it) return "";
@@ -544,6 +554,7 @@
       li.addEventListener("mousedown", function (e) {
         e.preventDefault();
         STATE.itemId = li.getAttribute("data-id");
+        STATE.sizeTouched = false;
         $("#query").value = itemLabel(STATE.itemId);
         hideSuggest();
         runCheck();
@@ -569,6 +580,7 @@
     $$("#chips .chip").forEach(function (b) {
       b.addEventListener("click", function () {
         STATE.itemId = null;
+        STATE.sizeTouched = false;
         $("#query").value = b.getAttribute("data-sample");
         runCheck();
       });
@@ -584,11 +596,12 @@
       return;
     }
     STATE.lastText = text;
+    var size = STATE.sizeTouched ? STATE.size : inferSize(text) || STATE.size;
     var v = B.verdict({
       text: text,
       itemId: STATE.itemId || undefined,
       districtId: STATE.districtId,
-      size: STATE.size,
+      size: size,
       condition: STATE.condition,
       forceRow: forceRow || null,
       lang: STATE.lang,
@@ -667,7 +680,7 @@
     html += '<div class="seg">';
     ["small", "medium", "large"].forEach(function (s) {
       html +=
-        '<button type="button" data-size="' + s + '" class="' + (STATE.size === s ? "is-on" : "") + '">' +
+        '<button type="button" data-size="' + s + '" class="' + (v.size === s ? "is-on" : "") + '">' +
         esc(t("size." + s)) +
         "</button>";
     });
