@@ -80,23 +80,23 @@ There is no build step. It is a static site with a Python data pipeline.
 ```bash
 git clone https://github.com/yeunsu0918/binwise.git
 cd binwise
-python3 -m http.server -d public 8000
+python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
 Regenerate the data and the model (optional — both are committed):
 
 ```bash
-python3 tools/build_data.py     # TSV ordinances -> public/data/fees.json + catalog.json
-python3 ml/train.py             # trains the classifier, writes public/data/model.json + ml/report.md
+python3 tools/build_data.py     # TSV ordinances -> data/fees.json + catalog.json
+python3 ml/train.py             # trains the classifier, writes data/model.json + ml/report.md
 python3 tests/run_tests.py      # 29 engine assertions against the shipped data files
 ```
 
-`tests/run_tests.py` needs `pip install quickjs`; it runs the real `public/js/engine.js`, so a
+`tests/run_tests.py` needs `pip install quickjs`; it runs the real `js/engine.js`, so a
 pass means the browser code works on the committed data.
 
-**Deploy**: any static host. `public/` is the web root (GitHub Pages is configured that way, and
-`vercel.json` is included if you prefer Vercel).
+**Deploy**: any static host — the repository root is the web root. GitHub Pages serves it at the
+live URL above; `vercel.json` is included if you prefer Vercel.
 
 ---
 
@@ -129,7 +129,9 @@ Design decisions that matter more than the stack:
 ### Repository layout
 
 ```
-public/            static app (index.html, css/app.css, js/{engine,app,vision}.js, data/)
+index.html         the app
+css/, js/          styles and the three modules (engine, app, vision)
+data/              fees.json, catalog.json, model.json, factors.json
   data/fees.json   district metadata + every ordinance row
   data/catalog.json 87-item ontology shared by classifier and rules
   data/model.json  classifier weights (~660 KB, gzip ~250 KB)

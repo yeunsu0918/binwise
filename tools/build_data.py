@@ -6,8 +6,8 @@ Inputs
   data_sources/fees_gangnam.tsv    서울 강남구 [별표1]   (2026-07-10 시행)
 
 Outputs
-  public/data/fees.json      district metadata + every fee row
-  public/data/catalog.json   item ontology the classifier and rule engine share
+  data/fees.json      district metadata + every fee row
+  data/catalog.json   item ontology the classifier and rule engine share
 
 Run:  python3 tools/build_data.py
 """
@@ -17,7 +17,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data_sources")
-OUT = os.path.join(ROOT, "public", "data")
+OUT = os.path.join(ROOT, "data")
 
 DISTRICTS = [
     {

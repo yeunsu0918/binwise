@@ -2,7 +2,7 @@
 
 Model: multinomial logistic regression over hashed-free, chi2-selected
 character n-gram features. It runs entirely in the browser from
-public/data/model.json — no server, no API key, works offline.
+data/model.json — no server, no API key, works offline.
 
   python3 ml/train.py            train, evaluate, write model + report
 
@@ -19,8 +19,8 @@ import sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "public", "data", "catalog.json")
-MODEL_OUT = os.path.join(ROOT, "public", "data", "model.json")
+CATALOG = os.path.join(ROOT, "data", "catalog.json")
+MODEL_OUT = os.path.join(ROOT, "data", "model.json")
 REPORT_OUT = os.path.join(ROOT, "ml", "report.md")
 GOLDEN = os.path.join(ROOT, "ml", "golden.jsonl")
 

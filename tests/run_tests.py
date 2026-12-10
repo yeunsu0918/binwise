@@ -3,7 +3,7 @@
     pip install quickjs
     python3 tests/run_tests.py
 
-This exercises public/js/engine.js — the exact file the browser loads — so a
+This exercises js/engine.js — the exact file the browser loads — so a
 passing run means the classifier, the fee matching and the routing rules all
 work on the shipped data.
 """
@@ -14,7 +14,7 @@ import sys
 import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "public", "data")
+DATA = os.path.join(ROOT, "data")
 
 
 def load(name):
@@ -31,7 +31,7 @@ def main():
         "factors": load("factors.json"),
     }
     ctx.eval("var __DATA__ = " + json.dumps(payload, ensure_ascii=False) + ";")
-    with open(os.path.join(ROOT, "public", "js", "engine.js"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "js", "engine.js"), encoding="utf-8") as f:
         ctx.eval(f.read())
     ctx.eval("Binwise.load(__DATA__);")
     with open(os.path.join(ROOT, "tests", "cases.js"), encoding="utf-8") as f:

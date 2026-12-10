@@ -1,6 +1,6 @@
 # Where the data comes from
 
-Binwise ships three bulky-waste fee tables. Nothing in `public/data/` is invented:
+Binwise ships three bulky-waste fee tables. Nothing in `data/` is invented:
 each row is a line of a district ordinance table, transcribed into a TSV so the
 build script can check it and the app can cite it.
 
