@@ -288,6 +288,8 @@
 
   /* ------------------------------------------------------------------- boot */
   function boot() {
+    $("#scan-result").innerHTML =
+      '<div class="card muted small" id="booting">Loading district tables and the model…</div>';
     STATE.lang = store.get("lang", "en");
     STATE.districtId = store.get("district", "gwangjin");
     STATE.records = store.get("records", []);
@@ -311,6 +313,8 @@
   }
 
   function init() {
+    var booting = $("#booting");
+    if (booting) booting.remove();
     fillDistricts();
     applyLang();
     bindEvents();
