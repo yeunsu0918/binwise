@@ -844,7 +844,8 @@
       byMonth[m] = (byMonth[m] || 0) + (r.saved || 0);
     });
     drawChart(byMonth);
-    $("#chart-note").textContent = Object.keys(byMonth).length + " " + t("ledger.chart").toLowerCase();
+    $("#chart-note").textContent =
+      Object.keys(byMonth).length + (STATE.lang === "ko" ? "개월" : Object.keys(byMonth).length === 1 ? " month" : " months");
 
     list.innerHTML = STATE.records
       .slice(0, 80)

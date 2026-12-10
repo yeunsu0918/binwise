@@ -554,7 +554,10 @@
     var primary = routes[0] || null;
     var f = factors[matGroup] || factors.mixed;
     routes.forEach(function (r) {
-      r.savedKrw = fee == null ? 0 : Math.max(0, fee - r.cost);
+      // Only claim a saving against a fee we actually found in the table;
+      // an item that is not listed is not "money avoided" for free routes.
+      var baseline = fee == null || !picked || !picked.itemMatched ? 0 : fee;
+      r.savedKrw = Math.max(0, baseline - r.cost);
       var divert =
         r.id === "bulk"
           ? f.bulkDivert

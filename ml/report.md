@@ -10,6 +10,6 @@
 
 | input | expected | predicted | p |
 |---|---|---|---|
-| 티비 다이 처분 | tv_stand | tv | 0.229 |
+| 티비 다이 처분 | tv_stand | tv | 0.225 |
 
 - median confidence on the benchmark: 0.92
