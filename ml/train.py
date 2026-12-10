@@ -110,7 +110,7 @@ def select_vocab(corpus, dim):
     # (an English query like "office chair" only works if "office" survives).
     words = [f for _, f in scored if f.startswith("w")]
     chars = [f for _, f in scored if not f.startswith("w")]
-    keep_words = words[: int(dim * 0.45)]
+    keep_words = words[: int(dim * 0.55)]
     keep_chars = chars[: dim - len(keep_words)]
     return keep_words + keep_chars, labels
 

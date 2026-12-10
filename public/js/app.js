@@ -42,6 +42,8 @@
       "res.effective": "effective",
       "res.source": "source",
       "res.saving": "you avoid",
+      "res.stickercost": "sticker cost",
+      "res.specguessed": "No exact spec matched — pick the right row below if yours differs.",
       "res.kg": "kg kept out of landfill",
       "res.co2": "kg CO₂e avoided (est.)",
       "res.resale": "estimated resale",
@@ -137,6 +139,8 @@
       "res.effective": "시행",
       "res.source": "출처",
       "res.saving": "아끼는 금액",
+      "res.stickercost": "내야 하는 수수료",
+      "res.specguessed": "규격이 자동으로 맞지 않았습니다. 아래에서 실제 규격을 골라주세요.",
       "res.kg": "매립 회피 kg",
       "res.co2": "CO₂e 절감 kg (추정)",
       "res.resale": "예상 중고가",
@@ -686,7 +690,8 @@
 
     /* savings strip */
     html += '<div class="savings">';
-    html += savePill(krw(p ? p.savedKrw : 0), t("res.saving"));
+    if (p && p.cost > 0) html += savePill(krw(p.cost), t("res.stickercost"));
+    else html += savePill(krw(p ? p.savedKrw : 0), t("res.saving"));
     html += savePill((p ? p.divertKg : 0) + " kg", t("res.kg"));
     html += savePill((p ? p.co2Kg : 0) + " kg", t("res.co2"));
     if (p && p.id === "reuse" && it.resale) {
@@ -723,6 +728,7 @@
         esc(t("res.source")) +
         " ↗</a></div>";
       if (!v.rowExact) html += '<div class="warn">' + esc(t("res.approx")) + "</div>";
+      else if (!v.specExact && v.feeRows.length > 1) html += '<div class="warn">' + esc(t("res.specguessed")) + "</div>";
     } else {
       html += '<div class="warn">' + esc(t("res.approx")) + "</div>";
     }

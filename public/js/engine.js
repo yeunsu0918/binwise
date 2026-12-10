@@ -207,7 +207,7 @@
       for (var h = 0; h < hs.length; h++) {
         for (var r = 0; r < rows.length; r++) {
           if (specMatches(rows[r].s, hs[h])) {
-            return { row: rows[r], exact: true, hint: hs[h] };
+            return { row: rows[r], itemMatched: true, specMatched: true, hint: hs[h] };
           }
         }
       }
@@ -215,7 +215,7 @@
     // nothing matched: cheapest row is the safest default, and we say so
     var cheapest = rows[0];
     for (var k = 1; k < rows.length; k++) if (rows[k].f < cheapest.f) cheapest = rows[k];
-    return { row: cheapest, exact: false, hint: null };
+    return { row: cheapest, itemMatched: true, specMatched: false, hint: null };
   }
 
   /* similarity used when a district's table has no row for the item at all */
@@ -372,11 +372,11 @@
     var approx = false;
     var nearest = [];
     var picked = opts.forceRow && rows.indexOf(opts.forceRow) !== -1
-      ? { row: opts.forceRow, exact: true, hint: null }
+      ? { row: opts.forceRow, itemMatched: true, specMatched: true, hint: null }
       : pickFeeRow(rows, it, size);
     if (!picked) {
       nearest = nearestRows(d, it, 3);
-      picked = nearest.length ? { row: nearest[0].row, exact: false, hint: null } : null;
+      picked = nearest.length ? { row: nearest[0].row, itemMatched: false, specMatched: false, hint: null } : null;
       approx = !!picked;
     }
     var fee = picked ? picked.row.f : null;
@@ -498,7 +498,7 @@
         "Attach the sticker and put it out on the assigned day.",
         d.disposal.en,
       ];
-      if (!picked.exact) {
+      if (!picked.itemMatched) {
         bulkStepsKo.push("주의: 이 품목은 " + d.ko + " 수수료표에 정확히 없어 가장 비슷한 품목(" + picked.row.i + " · " + picked.row.s + ") 기준으로 계산했습니다. 신고할 때 규격을 다시 확인하세요.");
         bulkStepsEn.push("Note: this item has no exact row in the " + d.en + " table; the closest row (" + picked.row.i + " · " + picked.row.s + ") was used. Confirm the spec when you report it.");
       }
@@ -508,7 +508,8 @@
         title: { ko: "수수료를 내고 내놓는 방법", en: "Pay the sticker fee and put it out" },
         cost: fee,
         row: picked.row,
-        exact: picked.exact,
+        exact: picked.itemMatched,
+        specExact: picked.specMatched,
         steps: { ko: bulkStepsKo, en: bulkStepsEn },
         phone: d.phone,
         link: d.apply_url,
@@ -583,7 +584,8 @@
       feeRows: rows,
       feeRange: feeRange,
       row: picked ? picked.row : null,
-      rowExact: picked ? picked.exact : false,
+      rowExact: picked ? picked.itemMatched : false,
+      specExact: picked ? picked.specMatched : false,
       nearest: nearest,
       fee: fee,
       routes: routes,
