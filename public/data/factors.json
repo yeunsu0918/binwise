@@ -1,0 +1,17 @@
+{
+  "_note": "Planning-grade factors, rounded, used only to show an order of magnitude inside the app. co2 = kg CO2e avoided per kg diverted from landfill/recycling-baseline; divert = share of the item's weight actually diverted on that route; bulkDivert = share diverted when it goes out as paid bulky waste. Replace with measured local data for a pilot. Factors are an indicative blend of published material-level recycling factors (e.g. US EPA WARM material tables) and Korean bulky-waste composition studies; they are not certified emission factors.",
+  "_version": "2026-12-10",
+  "paper": { "co2": 1.0, "divert": 0.9, "bulkDivert": 0.2 },
+  "plastic": { "co2": 1.5, "divert": 0.85, "bulkDivert": 0.15 },
+  "vinyl": { "co2": 1.2, "divert": 0.6, "bulkDivert": 0.1 },
+  "glass": { "co2": 0.3, "divert": 0.9, "bulkDivert": 0.2 },
+  "metal": { "co2": 2.0, "divert": 0.95, "bulkDivert": 0.3 },
+  "styrofoam": { "co2": 1.2, "divert": 0.7, "bulkDivert": 0.1 },
+  "textile": { "co2": 2.5, "divert": 0.8, "bulkDivert": 0.3 },
+  "appliance": { "co2": 1.5, "divert": 0.85, "bulkDivert": 0.4 },
+  "wood": { "co2": 0.5, "divert": 0.7, "bulkDivert": 0.3 },
+  "ceramic": { "co2": 0.1, "divert": 0.3, "bulkDivert": 0.2 },
+  "rubber": { "co2": 1.0, "divert": 0.6, "bulkDivert": 0.3 },
+  "liquid": { "co2": 0.2, "divert": 0.5, "bulkDivert": 0.1 },
+  "mixed": { "co2": 1.0, "divert": 0.7, "bulkDivert": 0.25 }
+}

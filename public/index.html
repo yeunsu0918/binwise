@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Binwise — get rid of it, for free if you can</title>
+    <meta
+      name="description"
+      content="Snapshot or type what you're throwing away. Binwise identifies it, applies your district's real bulky-waste fee table, and puts the free route first."
+    />
+    <meta name="theme-color" content="#0f2e24" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="appbar">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 10h18l-1.6 15.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8L7 10Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M12 10V7.4A2.4 2.4 0 0 1 14.4 5h3.2A2.4 2.4 0 0 1 20 7.4V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M13.4 15.5v6.5M18.6 15.5v6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="name">Binwise</span>
+        <span class="tagline" data-i18n="tagline">don't pay for what the city takes for free</span>
+      </div>
+      <div class="bar-actions">
+        <label class="district-pick">
+          <span class="sr" data-i18n="district">District</span>
+          <select id="district-select" aria-label="District"></select>
+        </label>
+        <button id="lang-toggle" class="ghost" type="button" aria-label="Switch language">한국어</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="scan" class="tab is-active" aria-selected="true" data-i18n="tab.scan">Scan</button>
+      <button role="tab" data-tab="rules" class="tab" aria-selected="false" data-i18n="tab.rules">District rules</button>
+      <button role="tab" data-tab="ledger" class="tab" aria-selected="false" data-i18n="tab.ledger">My ledger</button>
+      <button role="tab" data-tab="impact" class="tab" aria-selected="false" data-i18n="tab.impact">Building view</button>
+      <button role="tab" data-tab="method" class="tab" aria-selected="false" data-i18n="tab.method">Method</button>
+    </nav>
+
+    <main id="main">
+      <!-- ---------------------------------------------------------------- SCAN -->
+      <section class="panel is-active" id="panel-scan" role="tabpanel">
+        <div class="hero">
+          <h1 data-i18n="scan.title">What are you getting rid of?</h1>
+          <p data-i18n="scan.sub">
+            One line or one photo. Binwise identifies the item, looks up your district's real bulky-waste
+            fee, and shows the route that costs you nothing first.
+          </p>
+        </div>
+
+        <form id="scan-form" class="scanbar" autocomplete="off">
+          <div class="scanbar-field">
+            <input
+              id="query"
+              name="query"
+              type="text"
+              inputmode="text"
+              placeholder="e.g. broken office chair"
+              aria-label="Item or description"
+            />
+            <ul id="suggest" class="suggest" hidden></ul>
+          </div>
+          <label class="photo-btn" for="photo" title="Attach a photo">
+            <span aria-hidden="true">📷</span><span class="photo-label" data-i18n="scan.photo">Photo</span>
+            <input id="photo" type="file" accept="image/*" hidden />
+          </label>
+          <button class="primary" type="submit" data-i18n="scan.check">Check</button>
+        </form>
+        <p id="photo-note" class="hint" hidden></p>
+        <div id="photo-preview" class="photo-preview" hidden></div>
+
+        <div class="chips" id="chips"></div>
+
+        <div id="scan-result" class="result" aria-live="polite"></div>
+      </section>
+
+      <!-- --------------------------------------------------------------- RULES -->
+      <section class="panel" id="panel-rules" role="tabpanel">
+        <div class="section-head">
+          <h2 id="rules-title">District rules</h2>
+          <p id="rules-sub" class="muted"></p>
+        </div>
+        <div id="rules-body"></div>
+      </section>
+
+      <!-- -------------------------------------------------------------- LEDGER -->
+      <section class="panel" id="panel-ledger" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="ledger.title">My ledger</h2>
+          <p class="muted" data-i18n="ledger.sub">
+            Everything you kept from the paid route, recorded on this device only.
+          </p>
+        </div>
+        <div class="stats" id="ledger-stats"></div>
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3 data-i18n="ledger.chart">Saved by month</h3>
+            <span class="muted small" id="chart-note"></span>
+          </div>
+          <canvas id="chart" height="180"></canvas>
+        </div>
+        <div class="card">
+          <div class="table-head">
+            <h3 data-i18n="ledger.history">History</h3>
+            <div class="row-actions">
+              <button class="ghost small" id="seed-btn" type="button" data-i18n="ledger.seed">Load sample month</button>
+              <button class="ghost small" id="export-btn" type="button" data-i18n="ledger.export">Export CSV</button>
+              <button class="ghost small danger" id="clear-btn" type="button" data-i18n="ledger.clear">Clear</button>
+            </div>
+          </div>
+          <div id="ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------------- IMPACT -->
+      <section class="panel" id="panel-impact" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="impact.title">Building view</h2>
+          <p class="muted" data-i18n="impact.sub">
+            What a building manager sees: what people here pay for that they did not have to, and a notice
+            they can pin by the bins.
+          </p>
+        </div>
+        <div class="stats" id="impact-stats"></div>
+        <div class="split">
+          <div class="card">
+            <h3 data-i18n="impact.top">Most-discarded items here</h3>
+            <div id="impact-top" class="bars"></div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="impact.money">Money left on the table</h3>
+            <div id="impact-money"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-head">
+            <h3 data-i18n="impact.notice">Notice for the bin area</h3>
+            <div class="row-actions">
+              <button class="ghost small" id="copy-notice" type="button" data-i18n="impact.copy">Copy</button>
+              <button class="ghost small" id="download-notice" type="button" data-i18n="impact.download">Download .txt</button>
+            </div>
+          </div>
+          <pre id="notice" class="notice"></pre>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------------- METHOD -->
+      <section class="panel" id="panel-method" role="tabpanel">
+        <div class="section-head">
+          <h2 data-i18n="method.title">How it works, and what it doesn't do</h2>
+        </div>
+        <div id="method-body"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="foot.line">
+        Fee data is transcribed from each district's ordinance table; always confirm at the district office
+        before you pay.
+      </span>
+      <span class="dot">·</span>
+      <a href="https://github.com/yeunsu0918/binwise" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/vision.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

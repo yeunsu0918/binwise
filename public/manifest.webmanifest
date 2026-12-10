@@ -1,0 +1,14 @@
+{
+  "name": "Binwise — get rid of it, for free if you can",
+  "short_name": "Binwise",
+  "description": "Identifies what you're throwing away, applies your district's real bulky-waste fee table, and puts the free route first.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbfaf7",
+  "theme_color": "#0f2e24",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
