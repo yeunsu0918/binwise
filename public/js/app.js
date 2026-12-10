@@ -872,7 +872,7 @@
           '<span class="sub">' +
           (r.kg || 0) +
           " kg</span></div>" +
-          '<button class="ghost small danger" data-del="' + i + '" style="grid-column:2;justify-self:end;border-color:var(--line);color:var(--muted)" aria-label="delete">✕</button>' +
+          '<button class="icon-btn" data-del="' + i + '" aria-label="delete">✕</button>' +
           "</div>"
         );
       })

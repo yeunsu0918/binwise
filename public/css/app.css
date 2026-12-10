@@ -344,6 +344,7 @@ button.danger { color: var(--danger); }
 
 .chart-card { margin-bottom: 14px; }
 .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+#chart-note { white-space: nowrap; }
 #chart { width: 100%; max-width: 100%; display: block; }
 
 .table-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -351,13 +352,18 @@ button.danger { color: var(--danger); }
 .row-actions .ghost { border-color: var(--line); color: var(--ink-2); }
 .row-actions .ghost:hover { background: #f3f6f3; }
 
-.rec { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.rec { display: grid; grid-template-columns: 1fr auto 30px; align-items: center; gap: 6px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .rec:last-child { border-bottom: 0; }
 .rec .main { min-width: 0; }
 .rec .t { font-weight: 650; font-size: 0.94rem; }
 .rec .m { font-size: 0.78rem; color: var(--muted); }
 .rec .amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 .rec .amt .sub { display: block; font-weight: 400; font-size: 0.74rem; color: var(--muted); }
+.icon-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px;
+  width: 26px; height: 26px; line-height: 1; cursor: pointer; font-size: 0.7rem; padding: 0;
+}
+.icon-btn:hover { color: var(--danger); border-color: var(--danger); }
 
 .empty { text-align: center; padding: 28px 10px; color: var(--muted); }
 .empty strong { display: block; color: var(--ink); margin-bottom: 4px; }
