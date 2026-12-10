@@ -11,6 +11,7 @@ Theme track: **Rethinking Waste** — Reduce, reuse and correct disposal are the
 product, not a label on top of a photo classifier.
 
 - **Live demo** — https://yeunsu0918.github.io/binwise/
+- **Screenshots** — `docs/screenshots/` (scan verdict, district rules, ledger, building view)
 - **Source** — this repository (MIT)
 - **Demo video** — see `DEMO_SCRIPT.md` for the shot-by-shot script
 
