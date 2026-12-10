@@ -24,7 +24,7 @@ MODEL_OUT = os.path.join(ROOT, "public", "data", "model.json")
 REPORT_OUT = os.path.join(ROOT, "ml", "report.md")
 GOLDEN = os.path.join(ROOT, "ml", "golden.jsonl")
 
-DIM = 900
+DIM = 1000
 SEED = 20261210
 
 KO_TEMPLATES = [
@@ -105,7 +105,14 @@ def select_vocab(corpus, dim):
         chi = float(np.sum((cnt - exp) ** 2 / np.maximum(exp, 1e-9)))
         scored.append((chi, f))
     scored.sort(reverse=True)
-    return [f for _, f in scored[:dim]], labels
+    # Word tokens are far more informative than single characters, but they are
+    # outnumbered in the corpus, so reserve a share of the vocabulary for them
+    # (an English query like "office chair" only works if "office" survives).
+    words = [f for _, f in scored if f.startswith("w")]
+    chars = [f for _, f in scored if not f.startswith("w")]
+    keep_words = words[: int(dim * 0.45)]
+    keep_chars = chars[: dim - len(keep_words)]
+    return keep_words + keep_chars, labels
 
 
 def vectorize(text, vocab_index):

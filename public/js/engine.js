@@ -120,24 +120,30 @@
 
     // model basis: which learned features of the winning class fired
     var best = model.classes.indexOf(dist[0].id);
-    var contrib = [];
+    var words = [];
+    var chars = [];
     for (var j3 in feats) {
       var vi = vocabIndex[j3];
       if (vi === undefined) continue;
       var v = vec[vi] * model.W[best][vi];
-      if (v > 0) contrib.push({ term: labelOf(j3), w: v });
+      if (v <= 0) continue;
+      var item = { term: labelOf(j3), w: v };
+      if (j3.charAt(0) === "w") words.push(item);
+      else if (item.term.length >= 3) chars.push(item);
     }
-    contrib.sort(function (p, q) {
-      return q.w - p.w;
-    });
+    words.sort(function (p, q) { return q.w - p.w; });
+    chars.sort(function (p, q) { return q.w - p.w; });
     var seen = {};
     var terms = [];
-    for (var t2 = 0; t2 < contrib.length && terms.length < 4; t2++) {
-      var label = contrib[t2].term;
-      if (label.length < 1 || seen[label]) continue;
-      seen[label] = 1;
-      terms.push(label);
-    }
+    words.forEach(function (x) {
+      if (terms.length < 3 && !seen[x.term]) { seen[x.term] = 1; terms.push(x.term); }
+    });
+    chars.forEach(function (x) {
+      if (terms.length >= 4 || seen[x.term]) return;
+      for (var i = 0; i < terms.length; i++) if (terms[i].indexOf(x.term) !== -1) return;
+      seen[x.term] = 1;
+      terms.push(x.term);
+    });
 
     return {
       id: dist[0].id,
