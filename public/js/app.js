@@ -987,6 +987,10 @@
       ["blanket", "gwangjin", "reuse", "good", 19],
       ["vinyl", "gwangjin", "recycle", "used", 21],
       ["air_conditioner", "namdong", "free", "used", 23],
+      // two households paid a sticker for something the district collects free:
+      // this is the number the building view exists to show
+      ["refrigerator", "gwangjin", "bulk", "used", 13],
+      ["air_conditioner", "gwangjin", "bulk", "used", 16],
       ["pillow", "gwangjin", "recycle", "used", 18],
     ];
     samples.forEach(function (s) {
